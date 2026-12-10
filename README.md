@@ -15,11 +15,13 @@ This web tool lets you convert between the **original Fermon (AY426531.1) annota
 1. Open the site: [https://hodcroftlab.github.io/evd68-converter/](https://hodcroftlab.github.io/evd68-converter/)
 2. Use the input fields to:
    - Enter a nucleotide position
-   - OR enter a Polyprotein position  
+   - OR enter a Polyprotein position (P1/P2/P3 + AA)
    - OR enter Fermon annotation (gene + AA)  
    - OR enter Corrected annotation (gene + AA)
 3. The matching positions and relationships will be displayed below the form.
 
 ## 🌐 Hosting
 
-This static site is hosted via **GitHub Pages** on the **`master`** branch.
+This static site is hosted via **GitHub Pages**. The `Convert Annotation` workflow ([.github/workflows/converter.yml](.github/workflows/converter.yml)) regenerates `lookup.js` from `reference.gbk`, assembles the site into `public/` and deploys it on every push to `master`, every Sunday, and on manual runs. Pull requests only run the build as a check.
+
+For this to take effect, the repository's **Settings → Pages → Source** must be set to **GitHub Actions**. With "Deploy from a branch", the committed files are served directly and the workflow's deploy has no effect.

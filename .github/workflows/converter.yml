@@ -30,40 +30,55 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  # Build runs on every trigger (including PRs) as a check that lookup.js
+  # can be regenerated and the site assembled.
+  build:
     runs-on: ubuntu-latest
 
     steps:
       # Step 1: Checkout the code from the repository
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
-      # Step 2: Set up Python 3.9 environment
-      - name: Set up Python 3.9
-        uses: actions/setup-python@v4
+      # Step 2: Set up Python 3.12 environment
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.9'
+          python-version: '3.12'
 
       # Step 3: Install all Python dependencies from requirements.txt
       - name: Install Python dependencies
         run: pip install -r requirements.txt
 
-      # Step 4: Generate lookup.js from the GenBank reference using your script
-      - name: Generate lookup table
+      # Step 4: Regenerate lookup.js and assemble the full site for deployment
+      - name: Generate lookup table and assemble site
         run: |
-          # Run conversion script and export lookup.js
+          # Regenerate lookup.js from the GenBank reference
           python convert_annotation.py reference.gbk --export
-          # Create output folder for deployment
+          # Assemble the site with the same layout the HTML expects
+          rm -rf public
           mkdir -p public
-          # Copy to deployment folder
-          cp lookup.js index.html static/js/script.js static/css/style.css public/
+          cp -r index.html about.html lookup.js static images public/
 
       # Step 5: Upload generated content to GitHub Pages artifact storage
       - name: Upload artifact to GitHub Pages
-        uses: actions/upload-pages-artifact@v1
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: ./public  # Folder containing your static website
+          path: ./public  # Folder containing the static website
 
+  # Deploy only from master (never from PRs). Kept in a separate job because
+  # the github-pages environment refuses jobs running on PR refs.
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       # Step 6: Deploy to GitHub Pages from the uploaded artifact
       - name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v1
+        id: deployment
+        uses: actions/deploy-pages@v4

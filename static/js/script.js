@@ -1,13 +1,44 @@
-document.getElementById("fermon_pos").addEventListener("change", updateFromFermonOld);
-document.getElementById("fermon_gene").addEventListener("change", updateFromFermonOld);
-document.getElementById("nt").addEventListener("change", updateFromNucleotide);
-document.getElementById("new_fermon_gene").addEventListener("change", updateFromCorrected);
-document.getElementById("new_fermon_pos").addEventListener("change", updateFromCorrected);
-document.getElementById("p_segment").addEventListener("change", updateFromP);
-document.getElementById("p_pos").addEventListener("change", updateFromP);
+// Each input is bound to the updater for its annotation scheme. The last
+// field the user touched decides what the Convert button converts from.
+const updaters = {
+  nt: updateFromNucleotide,
+  fermon_gene: updateFromFermonOld,
+  fermon_pos: updateFromFermonOld,
+  new_fermon_gene: updateFromCorrected,
+  new_fermon_pos: updateFromCorrected,
+  p_segment: updateFromP,
+  p_pos: updateFromP,
+};
+let lastUpdater = null;
+for (const id in updaters) {
+  const el = document.getElementById(id);
+  el.addEventListener("input", () => { lastUpdater = updaters[id]; });
+  el.addEventListener("change", () => { lastUpdater = updaters[id]; updaters[id](); });
+}
 document.getElementById("conversionForm").addEventListener("submit", function (e) {
   e.preventDefault(); // prevent full page reload
+  if (lastUpdater) {
+    lastUpdater();
+  } else {
+    showResult("Enter a position in any field to convert it.", "info", false);
+  }
 });
+
+// Shows (or hides, when message is empty) the result box with a Bootstrap
+// alert style, so the box is never rendered as an empty coloured bar.
+function showResult(message, kind = "info", isHtml = false) {
+  const resultDiv = document.getElementById("result");
+  if (!message) {
+    resultDiv.hidden = true;
+    resultDiv.className = "";
+    resultDiv.textContent = "";
+    return;
+  }
+  resultDiv.className = `alert alert-${kind}`;
+  if (isHtml) resultDiv.innerHTML = message;
+  else resultDiv.textContent = message;
+  resultDiv.hidden = false;
+}
 
 // Reverse indices built once from lookup.js so any box can resolve its
 // counterpart entries in O(1). Earlier (lowest-nt) entries win ties, matching
@@ -15,8 +46,27 @@ document.getElementById("conversionForm").addEventListener("submit", function (e
 const fermonIndex = {};
 const correctedIndex = {};
 const pIndex = {};
+// Valid [min, max] per gene/segment, used to tell the user what range is
+// accepted when a position is not found.
+const fermonRange = {};
+const correctedRange = {};
+const pRange = {};
+const ntRange = [Infinity, -Infinity];
+function extend(ranges, name, value) {
+  const r = ranges[name] || (ranges[name] = [Infinity, -Infinity]);
+  r[0] = Math.min(r[0], value);
+  r[1] = Math.max(r[1], value);
+}
+function rangeText(r) {
+  return r ? `${r[0]}–${r[1]}` : "none";
+}
 for (const key in lookup) {
   const entry = lookup[key];
+  ntRange[0] = Math.min(ntRange[0], entry.nt);
+  ntRange[1] = Math.max(ntRange[1], entry.nt);
+  extend(fermonRange, entry.fermon.gene, entry.fermon.aa);
+  extend(correctedRange, entry.corrected.gene, entry.corrected.aa);
+  if (entry.p) extend(pRange, entry.p.segment, entry.p.aa);
 
   const fermonKey = `${entry.fermon.gene}_${entry.fermon.aa}`;
   if (!(fermonKey in fermonIndex)) fermonIndex[fermonKey] = entry;
@@ -58,7 +108,7 @@ function describeEntry(entry) {
 
 function clearForm() {
   document.getElementById("conversionForm").reset();
-  document.getElementById("result").innerText = "";
+  showResult("");
 
   // Explicitly clear all manually filled fields
   document.getElementById("nt").value = "";
@@ -72,71 +122,67 @@ function clearForm() {
 
 function updateFromNucleotide() {
   const nt = parseInt(document.getElementById("nt").value);
-  const resultDiv = document.getElementById("result");
-  resultDiv.innerText = "";
+  showResult("");
 
   if (isNaN(nt)) return;
 
   const entry = lookup[`nt_${nt}`];
   if (!entry) {
-    resultDiv.innerText = "Nucleotide position not found in lookup.";
+    showResult(`Nucleotide ${nt} is outside the coding region. Valid range: ${rangeText(ntRange)}.`, "warning");
     return;
   }
 
   populateFromEntry(entry);
-  resultDiv.innerHTML = describeEntry(entry);
+  showResult(describeEntry(entry), "info", true);
 }
 
 function updateFromFermonOld() {
   const gene = document.getElementById("fermon_gene").value;
   const aa = parseInt(document.getElementById("fermon_pos").value);
-  const resultDiv = document.getElementById("result");
-  resultDiv.innerText = "";
+  showResult("");
 
   if (!gene || isNaN(aa)) return;
 
   const entry = fermonIndex[`${gene}_${aa}`];
   if (!entry) {
-    resultDiv.innerText = `Position ${aa} is not found in ${gene}. Please check the input.`;
+    showResult(`Position ${aa} is not in Fermon (GenBank) ${gene}. Valid range: ${rangeText(fermonRange[gene])}.`, "warning");
     return;
   }
 
   populateFromEntry(entry);
-  resultDiv.innerHTML = describeEntry(entry);
+  showResult(describeEntry(entry), "info", true);
 }
 
 function updateFromCorrected() {
   const gene = document.getElementById("new_fermon_gene").value;
   const aa = parseInt(document.getElementById("new_fermon_pos").value);
-  const resultDiv = document.getElementById("result");
-  resultDiv.innerText = "";
+  showResult("");
 
   if (!gene || isNaN(aa)) return;
 
   const entry = correctedIndex[`${gene}_${aa}`];
   if (!entry) {
-    resultDiv.innerText = "Corrected gene/AA combination not found. Please provide a valid position.";
+    showResult(`Position ${aa} is not in Fermon (Corrected) ${gene}. Valid range: ${rangeText(correctedRange[gene])}.`, "warning");
     return;
   }
 
   populateFromEntry(entry);
-  resultDiv.innerHTML = describeEntry(entry);
+  showResult(describeEntry(entry), "info", true);
 }
 
 function updateFromP() {
   const segment = document.getElementById("p_segment").value;
   const aa = parseInt(document.getElementById("p_pos").value);
-  const resultDiv = document.getElementById("result");
-  resultDiv.innerText = "";
+  showResult("");
 
   if (!segment || isNaN(aa)) return;
 
   const entry = pIndex[`${segment}_${aa}`];
   if (!entry) {
-    resultDiv.innerText = `Position ${aa} is not found in ${segment}. Please check the input.`;
+    showResult(`Position ${aa} is not in ${segment}. Valid range: ${rangeText(pRange[segment])}.`, "warning");
     return;
   }
 
   populateFromEntry(entry);
-  resultDiv.innerHTML = describeEntry(entry);
+  showResult(describeEntry(entry), "info", true);
 }
