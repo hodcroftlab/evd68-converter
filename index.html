@@ -4,6 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fermon Annotation Converter</title>
+  <meta name="description" content="Convert Enterovirus D68 (EV-D68) positions between the original Fermon (AY426531.1) annotation and the corrected VP3/VP1 boundary.">
+  <link rel="icon" href="images/EVE_logo.svg" type="image/svg+xml">
+  <!-- Link previews (Slack, Teams, email, social media) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fermon annotation converter for EV-D68">
+  <meta property="og:description" content="Convert Enterovirus D68 (EV-D68) positions between the original Fermon (AY426531.1) annotation and the corrected VP3/VP1 boundary.">
+  <meta property="og:url" content="https://hodcroftlab.github.io/evd68-converter/">
+  <meta property="og:image" content="https://hodcroftlab.github.io/evd68-converter/images/evd68_genome.png">
+  <meta property="og:image:width" content="2344">
+  <meta property="og:image:height" content="1297">
+  <meta property="og:image:alt" content="Diagram of the EV-D68 genome and virion">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://rsms.me/">
   <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
   <link rel="stylesheet" href="static/css/style.css?v=16">
@@ -149,7 +161,8 @@
           </p>
           <p>
             This tool converts positions between the original Fermon annotation and the updated genome structure.
-            Positions outside VP3 and VP1 are the same in both annotations.
+            Only the VP3/VP1 boundary changes: Fermon VP1 1–12 become VP3 236–247, and the rest of VP1 is renumbered
+            by 12. All other positions are the same in both annotations.
           </p>
         </div>
       </section>
@@ -227,7 +240,7 @@
   </footer>
 
   <script src="lookup.js" defer></script>
-  <script src="static/js/script.js?v=9" defer></script>
+  <script src="static/js/script.js?v=10" defer></script>
   <script>
     document.getElementById('current-year').textContent = new Date().getFullYear();
   </script>
