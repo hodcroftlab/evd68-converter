@@ -399,13 +399,65 @@ select:focus {
   color: var(--color-indigo);
 }
 
+/* Results table inside the result box */
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-table th,
+.result-table td {
+  text-align: left;
+  padding: var(--sp-2) var(--sp-3) var(--sp-2) 0;
+  border-bottom: 1px solid var(--color-indigo-20);
+  vertical-align: baseline;
+}
+
+.result-table tr:last-child th,
+.result-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.result-table th {
+  font-weight: 400;
+  color: var(--color-grey-60);
+  width: 40%;
+}
+
+.result-table td {
+  font-weight: 700;
+}
+
+.result-table tr.is-changed td {
+  color: var(--color-indigo);
+}
+
+.tag {
+  display: inline-block;
+  margin-left: var(--sp-2);
+  padding: 0 var(--sp-2);
+  border-radius: 999px;
+  border: 1px solid var(--color-indigo-60);
+  background: var(--color-white);
+  color: var(--color-indigo);
+  font-size: var(--fs-12);
+  font-weight: 600;
+}
+
+.result-note {
+  margin: var(--sp-3) 0 0;
+  font-size: var(--fs-14);
+}
+
 /* ---------- Figure ---------- */
 
 .figure {
   margin: 0;
 }
 
-.figure img {
+.figure img,
+.figure svg {
   display: block;
   width: 100%;
   max-width: 900px;
@@ -417,6 +469,19 @@ select:focus {
   font-size: var(--fs-14);
   color: var(--color-grey-60);
   text-align: center;
+}
+
+.figure svg {
+  height: auto;
+}
+
+/* Shown under the figure when a position marker is drawn */
+.marker-caption {
+  max-width: 900px;
+  margin: var(--sp-3) auto 0;
+  padding-left: var(--sp-3);
+  border-left: 4px solid var(--color-indigo);
+  font-size: var(--fs-14);
 }
 
 /* ---------- About page ---------- */

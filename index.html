@@ -6,7 +6,7 @@
   <title>Fermon Annotation Converter</title>
   <link rel="preconnect" href="https://rsms.me/">
   <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-  <link rel="stylesheet" href="static/css/style.css?v=10">
+  <link rel="stylesheet" href="static/css/style.css?v=13">
 </head>
 <body>
 
@@ -154,7 +154,8 @@
       <section class="section" aria-labelledby="genome-title">
         <h2 id="genome-title">EV-D68 genome</h2>
         <figure class="figure">
-          <img src="images/evd68_genome.svg" alt="Diagram of the EV-D68 genome showing the P1, P2 and P3 regions and their proteins, with the virion structure">
+          <img id="genome-img" src="images/evd68_genome.svg" alt="Diagram of the EV-D68 genome showing the P1, P2 and P3 regions and their proteins, with the virion structure">
+          <p id="marker-caption" class="marker-caption" aria-live="polite" hidden></p>
           <figcaption>
             EV-D68 genome and virion; adapted from
             <a href="https://viralzone.expasy.org/97?outline=all_by_species" target="_blank" rel="noopener">ViralZone</a>.
@@ -200,7 +201,7 @@
   </footer>
 
   <script src="lookup.js" defer></script>
-  <script src="static/js/script.js?v=4" defer></script>
+  <script src="static/js/script.js?v=8" defer></script>
   <script>
     document.getElementById('current-year').textContent = new Date().getFullYear();
   </script>
