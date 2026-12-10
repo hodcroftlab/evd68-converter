@@ -118,6 +118,24 @@ img {
   white-space: nowrap;
 }
 
+/* Hidden until focused with the keyboard, then shown top left */
+.skip-link {
+  position: absolute;
+  left: var(--sp-3);
+  top: -100px;
+  z-index: 10;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--color-indigo);
+  color: var(--color-white);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: var(--sp-3);
+  color: var(--color-white);
+}
+
 /* ---------- Site header ---------- */
 
 .site-header {
