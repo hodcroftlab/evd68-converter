@@ -107,17 +107,11 @@ function describeEntry(entry) {
 }
 
 function clearForm() {
+  // reset() restores every select to its disabled placeholder option and
+  // empties the number inputs.
   document.getElementById("conversionForm").reset();
+  lastUpdater = null;
   showResult("");
-
-  // Explicitly clear all manually filled fields
-  document.getElementById("nt").value = "";
-  document.getElementById("fermon_gene").value = "Select Gene";
-  document.getElementById("fermon_pos").value = "";
-  document.getElementById("new_fermon_gene").value = "Select Gene";
-  document.getElementById("new_fermon_pos").value = "";
-  document.getElementById("p_segment").value = "Select Segment";
-  document.getElementById("p_pos").value = "";
 }
 
 function updateFromNucleotide() {

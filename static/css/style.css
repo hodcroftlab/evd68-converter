@@ -1,114 +1,496 @@
+/* ==========================================================================
+   Fermon annotation converter: shared styles for index.html and about.html
+   Swiss TPH brand tokens; no framework. Mobile-first.
+   ========================================================================== */
+
+:root {
+  /* Brand palette */
+  --color-indigo: #432ca1;      /* structural anchor: headings, primary action */
+  --color-indigo-dark: #34217f; /* hover state of indigo */
+  --color-indigo-60: #8e80c6;
+  --color-indigo-20: #d9d4ec;   /* subtle fills, dividers */
+  --color-indigo-10: #f0eef8;   /* very subtle panel tint */
+  --color-yellow: #dde24a;      /* accent only, never behind text */
+  --color-yellow-20: #f8f9da;
+  --color-text: #000000;
+  --color-grey-60: #666666;     /* secondary text, captions */
+  --color-grey-20: #cccccc;     /* borders, dividers */
+  --color-white: #ffffff;
+
+  /* Type */
+  --font-stack: Inter, Aptos, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --fs-12: 0.75rem;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-20: 1.25rem;
+  --fs-24: 1.5rem;
+  --fs-32: 2rem;
+
+  /* Spacing scale: 4/8/16/24/32/48 */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 16px;
+  --sp-4: 24px;
+  --sp-5: 32px;
+  --sp-6: 48px;
+
+  --radius: 6px;
+  --content-width: 1100px;
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f0f0f0;
+  margin: 0;
+  font-family: var(--font-stack);
+  font-size: var(--fs-16);
+  line-height: 1.55;
+  color: var(--color-text);
+  background: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-indigo);
+  line-height: 1.25;
+  margin: 0 0 var(--sp-3);
+  font-weight: 700;
+}
+
+h1 { font-size: var(--fs-32); }
+h2 { font-size: var(--fs-24); }
+h3 { font-size: var(--fs-20); }
+
+p {
+  margin: 0 0 var(--sp-3);
+}
+
+a {
+  color: var(--color-indigo);
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--color-indigo-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-indigo);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 .container {
-    max-width: 800px;
-    margin: 2rem auto;
-    background-color: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
-input, button {
-    margin: 10px 0;
-}
-button {
-    background-color: #4CAF50;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-button:hover {
-    background-color: #45a049;
-}
-figure {
-    margin: 2rem 0;
-    text-align: left;
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--sp-4);
 }
 
-figure img {
-    width: 1000px;   /* or any desired size */
-    height: auto;
-    display: block;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
-body, h1, h2, h3, label, input, button, figcaption {
-    font-family: Arial, sans-serif;
-  }
-  
-.logo {
-    height: 50px;
-    object-fit: contain;
-  }
-.larger-logo {
-    height: 70px;  /* adjust as needed */
+
+/* ---------- Site header ---------- */
+
+.site-header {
+  border-bottom: 1px solid var(--color-grey-20);
+  background: var(--color-white);
+}
+
+.site-header .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-top: var(--sp-3);
+  padding-bottom: var(--sp-3);
+}
+
+.site-header__logos {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5); /* keeps the Swiss TPH logo's clear space */
+}
+
+.site-header__logos a {
+  display: block;
+  line-height: 0;
+}
+
+.site-header__logos img {
+  height: 36px;
+  width: auto;
+}
+
+/* The round EVE mark needs more height than the Swiss TPH wordmark to read
+   at the same visual weight. */
+.site-header__logos img.logo--mark {
+  height: 52px;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav a {
+  display: block;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  background: var(--color-indigo-10);
+  color: var(--color-indigo);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--color-indigo);
+  box-shadow: inset 0 -3px 0 var(--color-indigo);
+  border-radius: 0;
+}
+
+/* ---------- Page intro ---------- */
+
+.page-intro {
+  padding: var(--sp-6) 0 var(--sp-5);
+}
+
+.page-intro h1 {
+  margin-bottom: var(--sp-2);
+}
+
+.lede {
+  font-size: var(--fs-20);
+  color: var(--color-grey-60);
+  margin: 0;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  padding: var(--sp-5) 0;
+  border-top: 1px solid var(--color-grey-20);
+}
+
+.section--flush {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.prose {
+  max-width: none; /* text uses the full content width */
+}
+
+/* ---------- Converter ---------- */
+
+.converter {
+  border: 1px solid var(--color-grey-20);
+  border-left: 4px solid var(--color-indigo);
+  border-radius: var(--radius);
+  padding: var(--sp-4);
+}
+
+.converter__hint {
+  color: var(--color-grey-60);
+  margin-bottom: var(--sp-4);
+}
+
+.coord-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+}
+
+.coord {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.coord legend,
+.coord label.coord__title {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--sp-2);
+  padding: 0;
+}
+
+.coord__hint {
+  display: block;
+  font-size: var(--fs-14);
+  font-weight: 400;
+  color: var(--color-grey-60);
+}
+
+.coord__inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--sp-2);
+}
+
+.coord__inputs--single {
+  grid-template-columns: 1fr;
+}
+
+input[type="number"],
+select {
+  width: 100%;
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-white);
+  border: 1px solid var(--color-grey-60);
+  border-radius: var(--radius);
+  padding: var(--sp-2) var(--sp-3);
+  min-height: 44px;
+}
+
+select {
+  appearance: none;
+  padding-right: var(--sp-5);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23432ca1' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--sp-3) center;
+}
+
+input[type="number"]:focus,
+select:focus {
+  border-color: var(--color-indigo);
+  outline: 3px solid var(--color-indigo-20);
+  outline-offset: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+}
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-indigo);
+  cursor: pointer;
+}
+
+.btn--primary {
+  background: var(--color-indigo);
+  color: var(--color-white);
+}
+
+.btn--primary:hover {
+  background: var(--color-indigo-dark);
+  border-color: var(--color-indigo-dark);
+}
+
+.btn--secondary {
+  background: var(--color-white);
+  color: var(--color-indigo);
+}
+
+.btn--secondary:hover {
+  background: var(--color-indigo-10);
+}
+
+/* Result box: script.js sets class "alert alert-info" or "alert alert-warning" */
+#result {
+  margin-top: var(--sp-4);
+}
+
+.alert {
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius);
+  border-left: 4px solid;
+}
+
+.alert-info {
+  background: var(--color-indigo-10);
+  border-color: var(--color-indigo);
+}
+
+.alert-warning {
+  background: var(--color-yellow-20);
+  border-color: var(--color-yellow);
+}
+
+.alert-warning::before {
+  content: "Not found: ";
+  font-weight: 700;
+}
+
+.alert strong {
+  color: var(--color-indigo);
+}
+
+/* ---------- Figure ---------- */
+
+.figure {
+  margin: 0;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.figure figcaption {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-14);
+  color: var(--color-grey-60);
+  text-align: center;
+}
+
+/* ---------- About page ---------- */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+}
+
+.plain-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.plain-list li + li {
+  margin-top: var(--sp-1);
+}
+
+.media {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+  align-items: center;
+}
+
+.media img {
+  width: 140px;
+}
+
+/* ---------- Site footer ---------- */
+
+.site-footer {
+  margin-top: var(--sp-6);
+  padding: var(--sp-5) 0;
+  border-top: 1px solid var(--color-grey-20);
+  font-size: var(--fs-14);
+  color: var(--color-grey-60);
+}
+
+.site-footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--color-grey-60);
+  text-decoration: none;
+}
+
+.site-footer__links a:hover {
+  color: var(--color-indigo);
+}
+
+.site-footer__links img {
+  height: 36px;
+  width: auto;
+}
+
+.site-footer__links .icon {
+  height: 20px;
+}
+
+/* ---------- Breakpoints ---------- */
+
+@media (min-width: 768px) {
+  .coord-grid {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--sp-5);
   }
 
-/* Style the header with a grey background and some padding */
-.header {
-    overflow: hidden;
-    background-color: #f1f1f1;
-    padding: 20px 10px;
+  .card-grid {
+    grid-template-columns: 1fr 1fr;
   }
-  
-  /* Style the header links */
-  .header a {
-    float: left;
-    color: black;
-    text-align: center;
-    padding: 12px;
-    text-decoration: none;
-    font-size: 18px;
-    line-height: 25px;
-    border-radius: 4px;
+
+  .media {
+    grid-template-columns: 1fr auto;
   }
-  
-  /* Style the logo link (notice that we set the same value of line-height and font-size to prevent the header to increase when the font gets bigger */
-  .header a.logo {
-    font-size: 25px;
-    font-weight: bold;
+
+  .converter {
+    padding: var(--sp-5);
   }
-  
-  /* Change the background color on mouse-over */
-  .header a:hover {
-    background-color: #ddd;
-    color: black;
-  }
-  
-  /* Style the active/current link*/
-  .header a.active {
-    background-color: dodgerblue;
-    color: white;
-  }
-  
-  /* Float the link section to the right */
-  .header-right {
-    float: right;
-  }
-  
-  /* Add media queries for responsiveness - when the screen is 500px wide or less, stack the links on top of each other */
-  @media screen and (max-width: 500px) {
-    .header a {
-      float: none;
-      display: block;
-      text-align: left;
-    }
-    .header-right {
-      float: none;
-    }
-  }
-  .bg-light {
-    background-color: #f8f9fa; /* Light grey background */
-  }
-  
-  .p-4 {
-    padding: 1.5rem; /* Adds padding */
-  }
-  
-  .rounded {
-    border-radius: 0.5rem; /* Adds rounded corners */
-  }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: var(--fs-24); }
+  .lede { font-size: var(--fs-16); }
+  .site-header__logos { gap: var(--sp-4); }
+  .site-header__logos img { height: 30px; }
+  .site-header__logos img.logo--mark { height: 44px; }
+  .site-nav a { padding: var(--sp-2); }
+}
