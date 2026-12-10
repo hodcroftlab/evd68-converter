@@ -101,7 +101,7 @@ function describeEntry(entry) {
   if (unchanged) {
     html += `<strong>${fermon.gene} ${fermon.aa}</strong> (unchanged)`;
   } else {
-    html += `Fermon (GenBank): <strong>${fermon.gene} ${fermon.aa}</strong> → Fermon (Corrected): <strong>${corrected.gene} ${corrected.aa}</strong>`;
+    html += `Fermon (AY426531.1): <strong>${fermon.gene} ${fermon.aa}</strong> → Fermon (corrected): <strong>${corrected.gene} ${corrected.aa}</strong>`;
   }
   return html;
 }
@@ -139,7 +139,7 @@ function updateFromFermonOld() {
 
   const entry = fermonIndex[`${gene}_${aa}`];
   if (!entry) {
-    showResult(`Position ${aa} is not in Fermon (GenBank) ${gene}. Valid range: ${rangeText(fermonRange[gene])}.`, "warning");
+    showResult(`Position ${aa} is not in Fermon (AY426531.1) ${gene}. Valid range: ${rangeText(fermonRange[gene])}.`, "warning");
     return;
   }
 
@@ -156,7 +156,7 @@ function updateFromCorrected() {
 
   const entry = correctedIndex[`${gene}_${aa}`];
   if (!entry) {
-    showResult(`Position ${aa} is not in Fermon (Corrected) ${gene}. Valid range: ${rangeText(correctedRange[gene])}.`, "warning");
+    showResult(`Position ${aa} is not in Fermon (corrected) ${gene}. Valid range: ${rangeText(correctedRange[gene])}.`, "warning");
     return;
   }
 

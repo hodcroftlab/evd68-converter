@@ -6,7 +6,7 @@
   <title>Fermon Annotation Converter</title>
   <link rel="preconnect" href="https://rsms.me/">
   <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-  <link rel="stylesheet" href="static/css/style.css?v=6">
+  <link rel="stylesheet" href="static/css/style.css?v=10">
 </head>
 <body>
 
@@ -24,7 +24,7 @@
         <ul>
           <li><a href="index.html" aria-current="page">Converter</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="about.html#contact">Contact</a></li>
+          <li><a href="mailto:eve-group@swisstph.ch">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -51,11 +51,11 @@
 
               <fieldset class="coord">
                 <legend>
-                  Fermon (GenBank)
-                  <span class="coord__hint">Original annotation</span>
+                  Fermon (AY426531.1)
+                  <span class="coord__hint">Original annotation, as first published</span>
                 </legend>
                 <div class="coord__inputs">
-                  <select id="fermon_gene" aria-label="Fermon (GenBank) gene">
+                  <select id="fermon_gene" aria-label="Fermon (AY426531.1) gene">
                     <option selected disabled value="">Gene</option>
                     <option>VP4</option>
                     <option>VP2</option>
@@ -69,7 +69,7 @@
                     <option>3C</option>
                     <option>3D</option>
                   </select>
-                  <input type="number" id="fermon_pos" min="1" inputmode="numeric" placeholder="Amino acid" aria-label="Fermon (GenBank) amino acid position">
+                  <input type="number" id="fermon_pos" min="1" inputmode="numeric" placeholder="Amino acid" aria-label="Fermon (AY426531.1) amino acid position">
                 </div>
               </fieldset>
 
@@ -100,7 +100,7 @@
               <fieldset class="coord">
                 <legend>
                   Nucleotide position
-                  <span class="coord__hint">Fermon genome, coding region 733–7296</span>
+                  <span class="coord__hint">coding region 733–7296</span>
                 </legend>
                 <div class="coord__inputs coord__inputs--single">
                   <input type="number" id="nt" name="nt" min="1" inputmode="numeric" placeholder="e.g. 2389" aria-label="Nucleotide position">
@@ -162,6 +162,25 @@
         </figure>
       </section>
 
+      <section class="section">
+        <aside class="info-box" aria-labelledby="when-title">
+          <h2 id="when-title">When to use this tool</h2>
+          <p class="info-box__intro">
+            VP3 and VP1 positions of EV-D68 are numbered differently depending on whether a source uses the
+            original Fermon annotation or the corrected VP3/VP1 boundary. Use this tool whenever you compare
+            or combine positions from both, for example:
+          </p>
+          <ul class="info-box__list">
+            <li>reading older papers that use the original VP1 numbering alongside newer work that uses the corrected one</li>
+            <li>mapping mutations, epitopes or structural sites reported in VP1 onto your own sequences or protein structures</li>
+            <li>translating a nucleotide position in the Fermon genome into protein positions under either annotation</li>
+          </ul>
+          <p class="info-box__note">
+            Only VP3 and VP1 are affected. VP4, VP2 and the non-structural proteins (2A–3D) have the same positions in both annotations.
+          </p>
+        </aside>
+      </section>
+
     </div>
   </main>
 
@@ -181,7 +200,7 @@
   </footer>
 
   <script src="lookup.js" defer></script>
-  <script src="static/js/script.js?v=2" defer></script>
+  <script src="static/js/script.js?v=4" defer></script>
   <script>
     document.getElementById('current-year').textContent = new Date().getFullYear();
   </script>

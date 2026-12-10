@@ -202,6 +202,42 @@ img {
   margin: 0;
 }
 
+/* "When to use this tool": context box at the bottom of the page. */
+.info-box {
+  background: var(--color-indigo-10);
+  border-radius: var(--radius);
+  padding: var(--sp-5) var(--sp-4);
+}
+
+.info-box > h2 {
+  margin-bottom: var(--sp-2);
+}
+
+.info-box__intro {
+  margin-bottom: var(--sp-2);
+}
+
+.info-box__list {
+  margin: 0 0 var(--sp-4);
+  padding-left: var(--sp-4);
+}
+
+.info-box__list li + li {
+  margin-top: var(--sp-1);
+}
+
+.info-box__list li::marker {
+  color: var(--color-indigo);
+}
+
+/* Small yellow accent bar marks the take-away note */
+.info-box__note {
+  margin: 0;
+  padding: var(--sp-2) 0 var(--sp-2) var(--sp-3);
+  border-left: 4px solid var(--color-yellow);
+  font-size: var(--fs-14);
+}
+
 /* ---------- Sections ---------- */
 
 .section {
@@ -468,6 +504,10 @@ select:focus {
 /* ---------- Breakpoints ---------- */
 
 @media (min-width: 768px) {
+  .info-box {
+    padding: var(--sp-5);
+  }
+
   .coord-grid {
     grid-template-columns: 1fr 1fr;
     column-gap: var(--sp-5);
