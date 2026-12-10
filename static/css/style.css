@@ -502,6 +502,40 @@ select:focus {
   font-size: var(--fs-14);
 }
 
+/* ---------- How to cite ---------- */
+
+.citation {
+  border: 1px solid var(--color-grey-20);
+  border-radius: var(--radius);
+  padding: var(--sp-4);
+}
+
+.cite-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+}
+
+.citation h3 {
+  font-size: var(--fs-16);
+  margin-bottom: var(--sp-2);
+}
+
+.citation p {
+  margin: 0;
+  font-size: var(--fs-14);
+  overflow-wrap: anywhere;
+}
+
+.citation--placeholder {
+  border-style: dashed;
+  color: var(--color-grey-60);
+}
+
+.citation--placeholder h3 {
+  color: var(--color-grey-60);
+}
+
 /* ---------- About page ---------- */
 
 .card-grid {
@@ -553,6 +587,10 @@ select:focus {
   margin: 0;
 }
 
+.site-footer p a {
+  color: var(--color-grey-60);
+}
+
 .site-footer__links {
   display: flex;
   flex-wrap: wrap;
@@ -587,6 +625,10 @@ select:focus {
 /* ---------- Breakpoints ---------- */
 
 @media (min-width: 768px) {
+  .cite-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .info-box {
     padding: var(--sp-5);
   }
