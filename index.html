@@ -1,239 +1,209 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fermon Annotation Converter</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="static/css/style.css">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background: linear-gradient(to bottom, #f0f4f8, #d9e2ec);
-            color: #333;
-        }
-        .container {
-            max-width: 1600px;
-            margin: 0 auto;
-            padding: 0px;
-        }
-        h1, h2 {
-            text-align: left;
-            color: #2c3e50;
-        }
-        header {
-            background: #ffffff;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            padding: 30px;
-            margin-bottom: 30px;
-        }
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px;
-            height: 100px;
-            background-color: #ffffff;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-        .header .logo-container {
-            display: flex;
-            gap: 20px;
-            align-items: center;
-        }
-        .header .logo-container img {
-            height: 50px;
-        }
-        .header-right a {
-            text-decoration: none;
-            color: #333;
-            margin: 0 10px;
-            font-weight: bold;
-            font-size: 18px;
-        }
-        .header-right a.active {
-            color: #ffffff;
-            border-bottom: 2px solid #007bff;
-        }
-        .story, .developers {
-            background: #ffffff;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            padding: 30px;
-            margin-top: 30px;
-        }
-        .story img {
-            border-radius: 8px;
-        }
-        .story p {
-            line-height: 1.6;
-        }
-        @media (max-width: 768px) {
-            .header {
-                flex-direction: column;
-                align-items: center;
-            }
-            .flex-container {
-                flex-direction: column;
-                align-items: center;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fermon Annotation Converter</title>
+  <link rel="preconnect" href="https://rsms.me/">
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  <link rel="stylesheet" href="static/css/style.css?v=13">
 </head>
 <body>
 
-    <!-- Top banner -->
-    <div class="header">
-      <div class="logo-container">
-          <a href="https://eve-lab.org/" class="logo" target="_blank">
-              <img src="images/EVE_logo.svg" alt="EVE" style="height: 50px;">
-          </a>
-          <a href="https://www.swisstph.ch" class="logo" target="_blank">
-              <img src="images/SwissTPH.png" alt="SwissTPH" style="height: 40px;">
-          </a>
-          <a href="https://www.unibas.ch" class="logo" target="_blank">
-              <img src="images/Universitat Basel.svg" alt="UniBasel" style="height: 40px;">
-          </a>
-          <a href="https://www.sib.swiss" class="logo" target="_blank">
-              <img src="images/sib.png" alt="SIB" style="height: 40px;">
-          </a>
+  <header class="site-header">
+    <div class="container">
+      <div class="site-header__logos">
+        <a href="https://eve-lab.org/" target="_blank" rel="noopener">
+          <img class="logo--mark" src="images/EVE_logo.svg" alt="EVE lab">
+        </a>
+        <a href="https://www.swisstph.ch" target="_blank" rel="noopener">
+          <img src="images/SwissTPH.png" alt="Swiss TPH">
+        </a>
       </div>
-      <div class="header-right">
-          <a class="active" href="index.html">Home</a>
-          <a href="about.html#contact">Contact</a>
-          <a href="about.html">About</a>
-      </div>
-  </div>
-
-<!-- Title outside the container -->
-<header style="text-align: left;">
-  <h1 style="text-align: center; margin-bottom: 30px;">Fermon Annotation Converter</h1>
-
-<!-- Separate box for the genome figure (centered on the page) -->
-<div class="image-box" style="background-color: #ffffff; padding: 20px; border: 2px solid #ccc; border-radius: 10px; margin: 30px auto; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); max-width: 1650px; text-align: center;">
-  <figure style="margin: 0;">
-    <img src="images/evd68_genome.svg" alt="EV-D68 genome" style="max-width: 100%; border-radius: 8px;">
-    <figcaption style="margin-top: 10px; font-size: 14px; color: #555;">
-      <strong>Figure:</strong> EV-D68 genome and virion; adapted from
-      <a href="https://viralzone.expasy.org/97?outline=all_by_species" target="_blank">ViralZone</a> and 
-      <a href="https://nextstrain.org/groups/hodcroftlab/enterovirus/d68/genome" target="_blank">Nextstrain</a>.
-    </figcaption>
-  </figure>
-</div>
-
-<!-- Main content -->
-<div class="story" style="background-color: #f9f9f9; padding: 20px; border: 1px solid #ddd; margin-bottom: 20px;">
-  <!-- Intro text -->
-  <div class="mb-4">
-    <h2 class="text-left mt-4">Converter Tool</h2>
-        <p>
-          The <strong>Fermon strain</strong> (AY426531.1) is widely used as the reference for annotating the genome of Enterovirus D68 (EV-D68).<br>
-          Structural studies have shown that the first 12 amino acids previously annotated as part of the VP1 protein actually belong to the C-terminus of VP3 
-          (<a href="https://doi.org/10.1016/j.meegid.2021.104992" target="_blank">Fang et al., 2021</a>).<br>
-          This tool helps convert positions between the original Fermon annotation and the updated genome structure.
-        </p>
-        <h4 class="text-left mt-4">Convert between old and new VP1 annotations</h4>
-        <p>Enter a nucleotide or amino acid position below, in any field, to see the corresponding positions in the other fields.</p>
-      </div>
-
-      <!-- Form -->
-      <form id="conversionForm" class="mb-4">
-        <div class="row mb-3 g-3">
-          <div class="col-md-6 col-lg-4">
-            <label for="nt" class="form-label">Nucleotide Position:</label>
-            <input type="number" id="nt" name="nt" class="form-control" />
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <label class="form-label">Polyprotein Region:</label>
-            <select id="p_segment" class="form-select mb-2">
-              <option selected disabled>Select Segment</option>
-              <option>P1</option>
-              <option>P2</option>
-              <option>P3</option>
-            </select>
-            <input type="number" id="p_pos" class="form-control" placeholder="Amino Acid Position" />
-          </div>
-        </div>
-
-        <div class="row mb-3 g-3">
-          <div class="col-md-6 col-lg-4">
-            <label class="form-label">Fermon (GenBank):</label>
-            <select id="fermon_gene" class="form-select mb-2">
-              <option selected disabled>Select Gene</option>
-              <option>VP4</option>
-              <option>VP2</option>
-              <option>VP3</option>
-              <option>VP1</option>
-              <option>2A</option>
-              <option>2B</option>
-              <option>2C</option>
-              <option>3A</option>
-              <option>3B</option>
-              <option>3C</option>
-              <option>3D</option>
-            </select>
-            <input type="number" id="fermon_pos" class="form-control" placeholder="Amino Acid Position" />
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <label class="form-label">Fermon (Corrected):</label>
-            <select id="new_fermon_gene" class="form-select mb-2">
-              <option selected disabled>Select Gene</option>
-              <option>VP4</option>
-              <option>VP2</option>
-              <option>VP3</option>
-              <option>VP1</option>
-              <option>2A</option>
-              <option>2B</option>
-              <option>2C</option>
-              <option>3A</option>
-              <option>3B</option>
-              <option>3C</option>
-              <option>3D</option>
-            </select>
-            <input type="number" id="new_fermon_pos" class="form-control" placeholder="Amino Acid Position" />
-          </div>
-        </div>
-
-        <div class="mt-4 text-center">
-          <button type="submit" class="btn btn-success me-2">Convert</button>
-          <button type="button" class="btn btn-danger" onclick="clearForm()">Clear</button>
-        </div>
-      </form>
-      
-      <!-- Result display -->
-      <div id="result" class="alert alert-info" role="alert"></div>    
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Converter</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="mailto:eve-group@swisstph.ch">Contact</a></li>
+        </ul>
+      </nav>
     </div>
-  </div>
+  </header>
 
-  <!-- Scripts -->
-  <script src="lookup.js"></script>
-  <script src="static/js/script.js"></script>
+  <main>
+    <div class="container">
+
+      <section class="page-intro">
+        <h1>Fermon annotation converter</h1>
+        <p class="lede">
+          Convert Enterovirus D68 (EV-D68) positions between the original Fermon (AY426531.1)
+          annotation and the corrected VP3/VP1 boundary.
+        </p>
+      </section>
+
+      <section class="section section--flush" aria-labelledby="converter-title">
+        <div class="converter">
+          <h2 id="converter-title">Convert a position</h2>
+          <p class="converter__hint">Fill in any one field. All other fields update to the matching position.</p>
+
+          <form id="conversionForm" novalidate>
+            <div class="coord-grid">
+
+              <fieldset class="coord">
+                <legend>
+                  Fermon (AY426531.1)
+                  <span class="coord__hint">Original annotation, as first published</span>
+                </legend>
+                <div class="coord__inputs">
+                  <select id="fermon_gene" aria-label="Fermon (AY426531.1) gene">
+                    <option selected disabled value="">Gene</option>
+                    <option>VP4</option>
+                    <option>VP2</option>
+                    <option>VP3</option>
+                    <option>VP1</option>
+                    <option>2A</option>
+                    <option>2B</option>
+                    <option>2C</option>
+                    <option>3A</option>
+                    <option>3B</option>
+                    <option>3C</option>
+                    <option>3D</option>
+                  </select>
+                  <input type="number" id="fermon_pos" min="1" inputmode="numeric" placeholder="Amino acid" aria-label="Fermon (AY426531.1) amino acid position">
+                </div>
+              </fieldset>
+
+              <fieldset class="coord">
+                <legend>
+                  Fermon (corrected)
+                  <span class="coord__hint">First 12 amino acids of VP1 moved to VP3</span>
+                </legend>
+                <div class="coord__inputs">
+                  <select id="new_fermon_gene" aria-label="Fermon (corrected) gene">
+                    <option selected disabled value="">Gene</option>
+                    <option>VP4</option>
+                    <option>VP2</option>
+                    <option>VP3</option>
+                    <option>VP1</option>
+                    <option>2A</option>
+                    <option>2B</option>
+                    <option>2C</option>
+                    <option>3A</option>
+                    <option>3B</option>
+                    <option>3C</option>
+                    <option>3D</option>
+                  </select>
+                  <input type="number" id="new_fermon_pos" min="1" inputmode="numeric" placeholder="Amino acid" aria-label="Fermon (corrected) amino acid position">
+                </div>
+              </fieldset>
+
+              <fieldset class="coord">
+                <legend>
+                  Nucleotide position
+                  <span class="coord__hint">coding region 733–7296</span>
+                </legend>
+                <div class="coord__inputs coord__inputs--single">
+                  <input type="number" id="nt" name="nt" min="1" inputmode="numeric" placeholder="e.g. 2389" aria-label="Nucleotide position">
+                </div>
+              </fieldset>
+
+              <fieldset class="coord">
+                <legend>
+                  Polyprotein
+                  <span class="coord__hint">P1, P2 or P3 and amino acid position</span>
+                </legend>
+                <div class="coord__inputs">
+                  <select id="p_segment" aria-label="Polyprotein region">
+                    <option selected disabled value="">Region</option>
+                    <option>P1</option>
+                    <option>P2</option>
+                    <option>P3</option>
+                  </select>
+                  <input type="number" id="p_pos" min="1" inputmode="numeric" placeholder="Amino acid" aria-label="Polyprotein amino acid position">
+                </div>
+              </fieldset>
+
+            </div>
+
+            <div class="actions">
+              <button type="submit" class="btn btn--primary">Convert</button>
+              <button type="button" class="btn btn--secondary" onclick="clearForm()">Clear</button>
+            </div>
+          </form>
+
+          <div id="result" aria-live="polite" hidden></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="background-title">
+        <h2 id="background-title">Why a corrected annotation?</h2>
+        <div class="prose">
+          <p>
+            The <strong>Fermon strain</strong> (AY426531.1) is widely used as the reference for annotating
+            the genome of Enterovirus D68 (EV-D68). Structural studies have shown that the first 12 amino acids
+            previously annotated as part of the VP1 protein actually belong to the C-terminus of VP3
+            (<a href="https://doi.org/10.1016/j.meegid.2021.104992" target="_blank" rel="noopener">Fang et al., 2021</a>).
+          </p>
+          <p>
+            This tool converts positions between the original Fermon annotation and the updated genome structure.
+            Positions outside VP3 and VP1 are the same in both annotations.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="genome-title">
+        <h2 id="genome-title">EV-D68 genome</h2>
+        <figure class="figure">
+          <img id="genome-img" src="images/evd68_genome.svg" alt="Diagram of the EV-D68 genome showing the P1, P2 and P3 regions and their proteins, with the virion structure">
+          <p id="marker-caption" class="marker-caption" aria-live="polite" hidden></p>
+          <figcaption>
+            EV-D68 genome and virion; adapted from
+            <a href="https://viralzone.expasy.org/97?outline=all_by_species" target="_blank" rel="noopener">ViralZone</a>.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section">
+        <aside class="info-box" aria-labelledby="when-title">
+          <h2 id="when-title">When to use this tool</h2>
+          <p class="info-box__intro">
+            VP3 and VP1 positions of EV-D68 are numbered differently depending on whether a source uses the
+            original Fermon annotation or the corrected VP3/VP1 boundary. Use this tool whenever you compare
+            or combine positions from both, for example:
+          </p>
+          <ul class="info-box__list">
+            <li>reading older papers that use the original VP1 numbering alongside newer work that uses the corrected one</li>
+            <li>mapping mutations, epitopes or structural sites reported in VP1 onto your own sequences or protein structures</li>
+            <li>translating a nucleotide position in the Fermon genome into protein positions under either annotation</li>
+          </ul>
+          <p class="info-box__note">
+            Only VP3 and VP1 are affected. VP4, VP2 and the non-structural proteins (2A–3D) have the same positions in both annotations.
+          </p>
+        </aside>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025–<span id="current-year"></span> Hodcroft Lab.</p>
+      <ul class="site-footer__links">
+        <li>
+          <a href="https://github.com/hodcroftlab/evd68-converter" target="_blank" rel="noopener">
+            <img class="icon" src="images/github.svg" alt="">Source on GitHub
+          </a>
+        </li>
+        <li><a href="https://www.unibas.ch" target="_blank" rel="noopener"><img src="images/unibas.svg" alt="University of Basel"></a></li>
+        <li><a href="https://www.sib.swiss" target="_blank" rel="noopener"><img src="images/sib.png" alt="SIB Swiss Institute of Bioinformatics"></a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="lookup.js" defer></script>
+  <script src="static/js/script.js?v=8" defer></script>
+  <script>
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
-
-<!-- Footer -->
-<footer style="background-color: #f9f9f9; padding: 20px; border-top: 1px solid #ccc; text-align: center; margin-top: 20px;">
-  <div class="footer-content">
-    <p style="color: #666;">© 2025-<span id="current-year"></span> Hodcroft Lab. All rights reserved.</p>
-    <div class="social-links" style="margin-top: 10px; display: flex; justify-content: center; align-items: baseline; gap: 20px;">
-      <a href="https://eve-lab.org/" target="_blank" style="display: flex; align-items: center; text-decoration: none;">
-        <img src="images/EVE_logo.svg" alt="Hodcroftlab Logo" style="width: 24px; height: 24px; margin-right: 5px;">
-        <span style="font-size: 16px; color:#569faf;">Hodcroftlab</span>
-      </a>
-      <a href="https://github.com/hodcroftlab" target="_blank" style="display: flex; align-items: center; text-decoration: none;">
-        <img src="images/github.svg" alt="GitHub Logo" style="width: 24px; height: 24px; margin-right: 5px;">
-        <span style="font-size: 16px; color: #555;">GitHub</span>
-      </a>
-      <a href="https://www.swisstph.ch/en/about/mpi/epidemiology-and-viral-evolution" target="_blank"
-         style="display: flex; align-items: center; text-decoration: none;">
-        <img src="images/SwissTPH.png" alt="Swiss TPH Logo" style="height: 35px;">
-      </a>
-    </div>
-  </div>
-</footer>
-<script>
-  document.getElementById('current-year').textContent = new Date().getFullYear();
-</script>
