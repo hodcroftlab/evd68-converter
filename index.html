@@ -4,11 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fermon Annotation Converter</title>
+  <meta name="description" content="Convert Enterovirus D68 (EV-D68) positions between the original Fermon (AY426531.1) annotation and the corrected VP3/VP1 boundary.">
+  <link rel="icon" href="images/EVE_logo.svg" type="image/svg+xml">
+  <!-- Link previews (Slack, Teams, email, social media) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fermon annotation converter for EV-D68">
+  <meta property="og:description" content="Convert Enterovirus D68 (EV-D68) positions between the original Fermon (AY426531.1) annotation and the corrected VP3/VP1 boundary.">
+  <meta property="og:url" content="https://hodcroftlab.github.io/evd68-converter/">
+  <meta property="og:image" content="https://hodcroftlab.github.io/evd68-converter/images/evd68_genome.png">
+  <meta property="og:image:width" content="2344">
+  <meta property="og:image:height" content="1297">
+  <meta property="og:image:alt" content="Diagram of the EV-D68 genome and virion">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://rsms.me/">
   <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-  <link rel="stylesheet" href="static/css/style.css?v=13">
+  <link rel="stylesheet" href="static/css/style.css?v=16">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
     <div class="container">
@@ -30,7 +43,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <div class="container">
 
       <section class="page-intro">
@@ -131,7 +144,9 @@
             </div>
           </form>
 
-          <div id="result" aria-live="polite" hidden></div>
+          <div id="result" hidden></div>
+          <!-- Screen readers hear a short text version of each result -->
+          <p id="result-status" class="visually-hidden" role="status" aria-live="polite"></p>
         </div>
       </section>
 
@@ -146,7 +161,8 @@
           </p>
           <p>
             This tool converts positions between the original Fermon annotation and the updated genome structure.
-            Positions outside VP3 and VP1 are the same in both annotations.
+            Only the VP3/VP1 boundary changes: Fermon VP1 1–12 become VP3 236–247, and the rest of VP1 is renumbered
+            by 12. All other positions are the same in both annotations.
           </p>
         </div>
       </section>
@@ -155,7 +171,7 @@
         <h2 id="genome-title">EV-D68 genome</h2>
         <figure class="figure">
           <img id="genome-img" src="images/evd68_genome.svg" alt="Diagram of the EV-D68 genome showing the P1, P2 and P3 regions and their proteins, with the virion structure">
-          <p id="marker-caption" class="marker-caption" aria-live="polite" hidden></p>
+          <p id="marker-caption" class="marker-caption" hidden></p>
           <figcaption>
             EV-D68 genome and virion; adapted from
             <a href="https://viralzone.expasy.org/97?outline=all_by_species" target="_blank" rel="noopener">ViralZone</a>.
@@ -182,12 +198,35 @@
         </aside>
       </section>
 
+      <section class="section" aria-labelledby="cite-title">
+        <h2 id="cite-title">How to cite</h2>
+        <p>If you use this tool in your work, please cite:</p>
+        <div class="cite-grid">
+          <div class="citation">
+            <h3>This tool</h3>
+            <p>
+              Neuner-Jehle, N., &amp; Hodcroft, E. B. (2025). <em>Fermon annotation converter for Enterovirus D68</em>
+              [Web tool]. <a href="https://hodcroftlab.github.io/evd68-converter/">https://hodcroftlab.github.io/evd68-converter/</a>
+            </p>
+          </div>
+          <!-- Placeholder: replace with the lab's paper once it is published. -->
+          <div class="citation citation--placeholder">
+            <h3>Our paper</h3>
+            <p>Citation will be added here once the paper is published.</p>
+          </div>
+        </div>
+      </section>
+
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p>© 2025–<span id="current-year"></span> Hodcroft Lab.</p>
+      <p>
+        © 2025–<span id="current-year"></span> Hodcroft Lab.
+        Code under the <a href="https://github.com/hodcroftlab/evd68-converter/blob/master/LICENSE" target="_blank" rel="noopener">MIT licence</a>,
+        text under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
+      </p>
       <ul class="site-footer__links">
         <li>
           <a href="https://github.com/hodcroftlab/evd68-converter" target="_blank" rel="noopener">
@@ -201,7 +240,7 @@
   </footer>
 
   <script src="lookup.js" defer></script>
-  <script src="static/js/script.js?v=8" defer></script>
+  <script src="static/js/script.js?v=10" defer></script>
   <script>
     document.getElementById('current-year').textContent = new Date().getFullYear();
   </script>

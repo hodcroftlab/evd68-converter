@@ -29,6 +29,8 @@ document.getElementById("conversionForm").addEventListener("submit", function (e
 function showResult(message, kind = "info", isHtml = false) {
   const resultDiv = document.getElementById("result");
   if (!message) {
+    const status = document.getElementById("result-status");
+    if (status) status.textContent = "";
     resultDiv.hidden = true;
     resultDiv.className = "";
     resultDiv.textContent = "";
@@ -38,6 +40,25 @@ function showResult(message, kind = "info", isHtml = false) {
   if (isHtml) resultDiv.innerHTML = message;
   else resultDiv.textContent = message;
   resultDiv.hidden = false;
+  announce(resultDiv);
+}
+
+// A box that is unhidden and filled in the same step is often not read out by
+// screen readers, so a separate, always-present status line carries a plain
+// text version of the result (e.g. "Nucleotide 2389. Polyprotein P1 553. ...").
+function announce(resultDiv) {
+  const status = document.getElementById("result-status");
+  if (!status) return;
+  const rows = resultDiv.querySelectorAll ? resultDiv.querySelectorAll("tr") : [];
+  let text = resultDiv.textContent;
+  if (rows.length) {
+    text = Array.from(rows, (tr) =>
+      Array.from(tr.cells, (cell) => cell.textContent.trim().replace(/\s+/g, " ")).join(" ")
+    ).join(". ");
+    const note = resultDiv.querySelector(".result-note");
+    if (note) text += `. ${note.textContent}`;
+  }
+  status.textContent = text;
 }
 
 // Reverse indices built once from lookup.js so any box can resolve its
